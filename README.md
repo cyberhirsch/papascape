@@ -11,7 +11,7 @@ Lauf als „papascape-linux“.
 **Ubuntu, Linux Mint, Debian:** `papascape_…_amd64.deb` herunterladen und doppelt anklicken, oder:
 
 ```
-sudo apt install ./papascape_0.1.0_amd64.deb
+sudo apt install ./papascape_0.1.1_amd64.deb
 ```
 
 **Andere Distributionen:** `Papascape-…-x86_64.AppImage` herunterladen, in den Dateieigenschaften „Als Programm
@@ -27,8 +27,9 @@ Ubuntu 22.04, Debian 12, Fedora 35).
 | Fotos | ansehen, Diashow, umbenennen, drucken, als PDF speichern |
 | Umwandeln | JPG, PNG, WebP, TIFF, BMP; öffnet auch GIF, HEIC, AVIF und RAW |
 | Mehrere Fotos | alle gleich bearbeiten, Collage, aneinanderfügen, GIF erstellen |
+| Schnellleiste | die häufigsten Aufgaben direkt unter dem Foto, mit einem Klick |
 | Bearbeiten | zuschneiden, drehen, spiegeln, ausrichten, Größe, Licht, Gegenlicht, Farbe, Weißabgleich, Schärfe |
-| Effekte | 19 Filter, 8 Rahmen, Effektpinsel |
+| Effekte | 19 Filter, 9 Rahmen, Effektpinsel |
 | Retusche | Flecken, Haut, rote Augen, Klonstempel, Mosaik |
 | Einfügen | Text, 24 Sticker, Sprechblasen, Formen, Pinsel |
 | Bildschirm | Bildschirmfoto, Farbpipette (X11 und Wayland) |
@@ -47,7 +48,7 @@ Tests: `.venv/bin/pip install pytest && .venv/bin/python -m pytest`
 
 ## Selbst bauen
 
-`paket/bauen.sh` erzeugt AppImage und .deb in `dist/`. GitHub macht das bei jedem Push von selbst. Ein Tag wie `v0.1.0`
+`paket/bauen.sh` erzeugt AppImage und .deb in `dist/`. GitHub macht das bei jedem Push von selbst. Ein Tag wie `v0.1.1`
 veröffentlicht die Dateien zusätzlich als Release.
 
 ## Aufbau

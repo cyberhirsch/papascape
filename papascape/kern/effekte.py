@@ -151,6 +151,31 @@ def automatisch(bild, messbild=None) -> np.ndarray:
     return farbe(_lut_rgb(aus, y, y, y), saettigung=10)
 
 
+def _spreizung(werte):
+    """Kurve, die den genutzten Tonbereich auf 0..255 streckt. Fast einfarbige Bilder bleiben, wie sie sind."""
+    unten, oben = np.percentile(werte, (0.5, 99.5))
+    return _X if oben - unten < 12 else (_X - unten) * 255 / (oben - unten)
+
+
+def _messpunkte(bild) -> np.ndarray:
+    schritt = max(1, _kante(bild) // 800)
+    klein = bild[::schritt, ::schritt]
+    sichtbar = klein[klein[..., 3] > 0]
+    return (sichtbar if len(sichtbar) else klein.reshape(-1, 4))[None]
+
+
+def auto_level(bild, staerke=100) -> np.ndarray:
+    """Streckt jede Farbe für sich und mindert so auch einen Farbstich."""
+    mess = _messpunkte(bild)
+    return mischen(bild, _lut_rgb(bild, *(_spreizung(mess[..., k]) for k in range(3))), staerke / 100)
+
+
+def auto_kontrast(bild, staerke=100) -> np.ndarray:
+    """Streckt alle Farben gleich, der Farbton bleibt."""
+    kurve = _spreizung(_grau(_messpunkte(bild)))
+    return mischen(bild, _lut_rgb(bild, kurve, kurve, kurve), staerke / 100)
+
+
 # ---------------------------------------------------------------- Schärfe
 
 def schaerfe(bild, staerke=0) -> np.ndarray:
@@ -206,6 +231,12 @@ def _kurve(*punkte) -> np.ndarray:
 
 def sw(b, s=1.0):
     return _toenen(b, (0, 0, 0), (255, 255, 255))
+
+
+def schwelle(b, s=1.0):
+    """Nur reines Schwarz und reines Weiß; die Grenze richtet sich nach dem Foto."""
+    _, hart = cv2.threshold(_grau(b), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return np.dstack([hart] * 3 + [b[..., 3]])
 
 
 def sw_stark(b, s=1.0):

@@ -63,6 +63,17 @@ QToolButton#werkzeug:focus {{ border: 2px solid {BLAU}; padding: 5px 1px; }}
 QToolButton#probe {{ padding: 4px; font-size: 12px; font-weight: 600; }}
 QToolButton#probe:checked, QToolButton#probe:focus {{ border: 2px solid {HAUPT}; padding: 3px; }}
 QToolButton::menu-indicator {{ image: none; }}
+QScrollArea#schnellleiste {{ background: {FLAECHE}; border-top: 1px solid {LINIE}; }}
+QPushButton#schnell, QToolButton#schnell {{ padding: 4px 8px; font-size: 13px; min-height: 20px; }}
+QPushButton#schnell:focus, QToolButton#schnell:focus {{ padding: 3px 7px; }}
+QToolButton#schnell {{ padding-right: 28px; }}
+QToolButton#schnell:focus {{ padding-right: 27px; }}
+QToolButton#schnell::menu-button {{ border: none; border-left: 1px solid {LINIE}; width: 22px; }}
+QToolButton#schnell::menu-button:hover {{ background: #E3E8EC; }}
+QToolButton#schnell::menu-arrow {{ image: url("{(DATEN / 'icons' / 'pfeil-unten.svg').as_posix()}"); width: 12px; height: 12px; }}
+QToolButton#schnellsymbol {{ border: 1px solid transparent; background: transparent; padding: 4px; }}
+QToolButton#schnellsymbol:hover {{ background: #EDF0F2; }}
+QToolButton#schnellsymbol:focus {{ border: 2px solid {BLAU}; padding: 3px; }}
 
 QPushButton#kachel {{ background: {FLAECHE}; border: 1px solid {LINIE}; border-radius: 12px; text-align: left; }}
 QPushButton#kachel:hover {{ border-color: {HAUPT}; background: #FFFBF9; }}

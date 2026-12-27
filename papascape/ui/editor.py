@@ -17,6 +17,7 @@ from .bausteine import (
 )
 from .dokument import Dokument
 from .leinwand import Leinwand
+from .schnellleiste import Schnellleiste
 
 
 class Editor(QWidget):
@@ -117,8 +118,16 @@ class Editor(QWidget):
         spalte.setSpacing(0)
         spalte.addWidget(self.leinwand, 1)
         spalte.addWidget(fuss)
-        mitte.addLayout(spalte, 1)
-        mitte.addWidget(self.stapel)
+        oben = QHBoxLayout()
+        oben.setSpacing(0)
+        oben.addLayout(spalte, 1)
+        oben.addWidget(self.stapel)
+        self.schnell = Schnellleiste(self)
+        rechts = QVBoxLayout()
+        rechts.setSpacing(0)
+        rechts.addLayout(oben, 1)
+        rechts.addWidget(self.schnell)
+        mitte.addLayout(rechts, 1)
         a = QVBoxLayout(self)
         a.setContentsMargins(0, 0, 0, 0)
         a.setSpacing(0)
@@ -222,6 +231,7 @@ class Editor(QWidget):
         offen = self.dok.offen()
         self.leer.setVisible(not offen)
         self.stapel.setEnabled(offen)
+        self.schnell.setEnabled(offen)
         for w in self.werkzeuge:
             w.knopf.setEnabled(offen)
         if offen and self.werkzeug is not None:

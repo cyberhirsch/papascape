@@ -273,3 +273,20 @@ def test_umbenennen_setzt_bei_fehler_zurueck(bilder, monkeypatch):
     with pytest.raises(dateien.BildFehler):
         umbenennen.umbenennen(umbenennen.vorschlag(bilder, "nummer", "X"))
     assert sorted(p.name for p in bilder[0].parent.iterdir()) == vorher
+
+
+def test_auto_level_und_kontrast(foto):
+    flau = foto()
+    flau[..., :3] = flau[..., :3] // 3 + np.array([90, 70, 50], np.uint8)
+    kontrast, level = effekte.auto_kontrast(flau), effekte.auto_level(flau)
+    assert kontrast[..., :3].std() > flau[..., :3].std() * 1.5
+    stich = [np.ptp(b[..., :3].reshape(-1, 3).mean(0)) for b in (flau, level)]
+    assert stich[1] < stich[0]
+    schwach = effekte.auto_level(flau, 40)
+    assert flau[..., :3].std() < schwach[..., :3].std() < level[..., :3].std()
+    einfarbig = np.full((20, 20, 4), 130, np.uint8)
+    assert np.array_equal(effekte.auto_level(einfarbig), einfarbig)
+
+
+def test_schwelle(foto):
+    assert set(np.unique(effekte.schwelle(foto())[..., :3])) == {0, 255}

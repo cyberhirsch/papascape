@@ -1,6 +1,6 @@
 # Papascape: Produktanforderungen (PRD)
 
-Stand: 27. Dezember 2026, Version 0.1.0
+Stand: 27. Dezember 2026, Version 0.1.1
 
 ## Kurzfassung
 
@@ -42,7 +42,9 @@ Nicht die Zielgruppe sind Profis mit Bedarf an Ebenen, CMYK oder 16-Bit-Bearbeit
 
 ## Funktionen
 
-Alle Punkte sind in 0.1.0 enthalten.
+Alle Punkte sind in 0.1.0 enthalten. Mit 0.1.1 kam die Schnellleiste unter dem Foto dazu: Rahmen, Sepia,
+Graustufen, Schwarz und Weiß, Negativ, Drehen, Spiegeln, Größe, Helligkeit und Farbe, Auto Level, Auto Kontrast,
+Schärfen, Weichzeichnen, Gegenlicht und Filter.
 
 ### Grundlegendes
 
@@ -85,7 +87,7 @@ Alle Punkte sind in 0.1.0 enthalten.
 | 30 | Text | Schrift, Farbe, Umrandung, Schatten; bleibt verschiebbar |
 | 31 | Sticker und Sprechblasen | 24 Sticker, 4 Blasenformen, Spitze ziehbar |
 | 32 | Formen | 8 Formen, Linie und Füllung einstellbar |
-| 33 | Rahmen | 8 Rahmen, Breite und Farbe wählbar |
+| 33 | Rahmen | 9 Rahmen, Breite und Farbe wählbar |
 
 ## Technische Anforderungen
 

@@ -358,3 +358,67 @@ def test_bildschirmauswahl(fenster, foto):
     s = fenster.seite("farbe")
     s.setze(werte[1])
     assert s.werte["HEX"].text() == "#{:02X}{:02X}{:02X}".format(*werte[1])
+
+
+def test_schnellleiste_jeder_knopf(editor):
+    """Jeder Knopf und jeder Menüpunkt ändert das Foto oder öffnet sein Werkzeug."""
+    from PySide6.QtWidgets import QToolButton
+
+    leiste = editor.schnell
+    menues = [k for k in leiste.findChildren(QToolButton) if k.menu()]
+    assert {k.text() for k in menues} == {"Größe ändern", "Helligkeit, Farbe", "Auto Level", "Auto Kontrast",
+                                          "Schärfen", "Filter", "Weichzeichnen", "Gegenlicht"}
+    symbole = [k for k in leiste.findChildren(QToolButton) if not k.menu() and k is not leiste.stern]
+    assert len(symbole) == 9
+    # feine Körnung, sonst gibt es nichts zu schärfen
+    koernig = editor.dok.bild.copy()
+    koernig[..., :3] += np.random.default_rng(1).integers(0, 25, koernig.shape[:2] + (3,), np.uint8)
+    editor.setze_bild(koernig, None, None)
+    start = editor.dok.bild
+    malen = next(w for w in editor.werkzeuge if type(w) is W.Malen)
+    aktionen = [k.click for k in symbole + menues]
+    aktionen += [a.trigger for k in menues for a in k.menu().actions() if not a.isSeparator()]
+    for los in aktionen:
+        editor.waehle_werkzeug(malen)
+        los()
+        if editor.werkzeug is malen:
+            assert editor.dok.bild.shape != start.shape or not np.array_equal(editor.dok.bild, start)
+            editor.rueckgaengig()
+        assert editor.dok.bild is start
+
+
+def test_schnellleiste_passt_in_kleines_fenster(fenster, editor, warte):
+    fenster.resize(1024, 700)
+    warte()
+    assert editor.schnell.horizontalScrollBar().maximum() == 0
+
+
+def test_schnellleiste_rahmen(editor):
+    from PySide6.QtWidgets import QPushButton
+
+    leiste = editor.schnell
+    knoepfe = {k.text(): k for k in leiste.findChildren(QPushButton)}
+    assert not leiste.b_fest.isEnabled()
+    for name, art in (("Rund", "Runde Ecken"), ("Grenzen", "Einfacher Rand"), ("Rahmenlinie", "Rahmenlinie")):
+        knoepfe[name].click()
+        assert leiste.rahmen.gewaehlt == leiste.liste.currentData() == art
+    leiste.breite.setValue(12)
+    assert leiste.rahmen.regler["breite"].wert() == 12 and leiste.prozent.text() == "12 %"
+    leiste.stern.click()
+    assert leiste.liste.itemData(1) == leiste.liste.currentData() == "Rahmenlinie"
+    leiste.stern.click()
+    assert leiste.liste.itemData(1) == "Einfacher Rand"
+    alt = editor.dok.bild.shape
+    leiste.b_fest.click()
+    assert editor.dok.bild.shape[0] > alt[0] and editor.dok.kann_zurueck() == "Rahmen"
+    assert leiste.liste.currentText() == "kein Rahmen" and not leiste.b_fest.isEnabled()
+    leiste.setze_rahmen("Sofortbild")
+    leiste.setze_rahmen(None)
+    assert leiste.rahmen.neutral()
+
+
+def test_schnellleiste_behaelt_offene_regler(editor):
+    waehle(editor, W.Licht).regler["helligkeit"].setze(40)
+    editor.schnell.wende_an("Negativ", lambda b: 255 - b)
+    editor.rueckgaengig()
+    assert editor.dok.kann_zurueck() == "Licht"

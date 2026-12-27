@@ -306,6 +306,12 @@ class Filter(AuswahlWerkzeug):
 class Rahmen(AuswahlWerkzeug):
     name, symbol, tipp = "Rahmen", "frame", "Einen Rahmen um das Foto legen"
     eintraege = geometrie.RAHMEN
+    beobachter = None  # die Schnellleiste zeigt dieselbe Auswahl
+
+    def _stand(self):
+        super()._stand()
+        if self.beobachter:
+            self.beobachter()
 
     def inhalt(self):
         self.neuer_regler("breite", "Breite", 1, 20, 5, " %")

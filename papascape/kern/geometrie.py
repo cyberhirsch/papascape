@@ -79,7 +79,7 @@ def fuellen(bild, b: int, h: int, zoom=1.0, versatz=(0.5, 0.5)) -> np.ndarray:
 # ---------------------------------------------------------------- Rahmen
 
 RAHMEN = ["Einfacher Rand", "Doppelrand", "Sofortbild", "Passepartout", "Filmstreifen",
-          "Runde Ecken", "Schatten", "Unscharfer Rand"]
+          "Runde Ecken", "Schatten", "Unscharfer Rand", "Rahmenlinie"]
 
 
 def _runde_maske(h, b, radius) -> np.ndarray:
@@ -122,6 +122,8 @@ def rahmen(bild, art: str, breite=5, farbe=(255, 255, 255)) -> tuple[np.ndarray,
     """breite in Prozent der kürzeren Seite. Gibt (Bild, Versatz x, Versatz y) zurück."""
     h, b = bild.shape[:2]
     r = max(1, round(min(h, b) * breite / 100))
+    if art == "Rahmenlinie":
+        r = max(1, round(r * 0.2))
     if art == "Sofortbild":
         r = max(1, round(min(h, b) * (0.02 + breite / 160)))
         unten = r * 4
