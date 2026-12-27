@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Papascape
+GenericName=Bildbearbeitung
+Comment=Fotos einfach bearbeiten
+Exec=papascape %F
+Icon=papascape
+Terminal=false
+Categories=Graphics;Photography;RasterGraphics;
+Keywords=Foto;Bild;Collage;GIF;Bildschirmfoto;RAW;
+MimeType=image/jpeg;image/png;image/webp;image/gif;image/bmp;image/tiff;image/heif;image/avif;image/x-adobe-dng;image/x-canon-cr2;image/x-nikon-nef;image/x-sony-arw;
+StartupWMClass=papascape
